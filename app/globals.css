@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: local('Space Grotesk');
+  }
+
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: local('JetBrains Mono');
+  }
+
+  body {
+    @apply bg-ink-black text-gray-100 font-space-grotesk;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-space-grotesk font-bold;
+  }
+
+  code, pre {
+    @apply font-jetbrains-mono;
+  }
+}
+
+@layer components {
+  .glow-effect {
+    @apply relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    @apply absolute -inset-1 bg-gradient-to-r from-cyan to-electric-teal opacity-25 blur-lg rounded-lg;
+    z-index: -1;
+  }
+
+  .signal-dot {
+    @apply w-2 h-2 rounded-full bg-electric-teal animate-pulse;
+  }
+
+  .data-line {
+    @apply h-px bg-gradient-to-r from-transparent via-cyan/50 to-transparent;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan to-electric-teal;
+  }
+
+  .border-gradient {
+    @apply border border-transparent bg-gradient-to-r from-cyan to-electric-teal bg-clip-border;
+  }
+}
